@@ -1,0 +1,36 @@
+name: Atualizar cobrinha
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * *" # todo dia, por volta de 03:17 (horário de Brasília)
+  workflow_dispatch: # permite rodar pelo botão "Run workflow"
+
+permissions:
+  contents: write
+
+jobs:
+  cobrinha:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Cobrinha
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/cobrinha-dark.svg?color_snake=#FFD84D&color_dots=#142B25,#6B2F4E,#A64678,#DB5C9A,#FF6FB5
+            dist/cobrinha-light.svg?color_snake=#12483A&color_dots=#E3F3EA,#F6BBD6,#EC86B3,#DE4E90,#CF1F74
+
+      - name: Publicar na branch output
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          git init -q -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "Atualiza a cobrinha"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
