@@ -1,9 +1,9 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
-  <img src="./assets/banner-light.svg" width="100%" alt="Amanda de Oliveira: cientista da computação, desenvolve aplicativos em Flutter e Dart. Em busca de oportunidades.">
+  <img src="./assets/banner-light.svg" width="100%" alt="Amanda de Oliveira: Bacharel em Ciência da computação, desenvolve aplicativos em Flutter e Dart. Em busca de oportunidades.">
 </picture>
 
-Oi, eu sou a **Amanda de Oliveira**, cientista da computação, e desenvolvo aplicativos em **Flutter**. No momento crio dois sistemas de gestão: um para avicultura e outro sob medida para uma confeitaria.
+Oi, eu sou a **Amanda de Oliveira**, bacharel em ciência da computação, e desenvolvo aplicativos em **Flutter**. No momento crio dois sistemas de gestão: um para avicultura e outro sob medida para uma confeitaria.
 
 **Busco uma oportunidade em desenvolvimento mobile.** Fale comigo: [amddeoliveira@gmail.com](mailto:amddeoliveira@gmail.com)
 
